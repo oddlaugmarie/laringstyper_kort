@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laurillards læringstyper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: varm, ryddig og pedagogisk – et verktøy for undervisere.
+IDEA: et sett fargede refleksjonskort som ligger på bordet i et planleggingsmøte.
+PICTURE: selve kortstokken – seks kort i bildets farger, som snus for eksempler.
+COLOUR and TYPE: hvit grunn, pastellfelt per læringstype; Lato som i forelegget.
+LAYOUT: kort tittel, kontroller, 3×2 kortgrid, deretter kort om rammeverket.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15181c);--ink:light-dark(#1f2933,#eef1f4);--muted:light-dark(#4b5563,#b6bec8);
+--line:light-dark(#e3e6ea,#2c323a);--btn:light-dark(#1f2933,#eef1f4);--btnink:light-dark(#fff,#15181c);
+--c1:light-dark(#e2eed8,#243324);--c1b:light-dark(#4f7a3a,#a9d38f);
+--c2:light-dark(#fbe5d1,#3a2a1d);--c2b:light-dark(#b0612a,#f3b67f);
+--c3:light-dark(#dcf1f9,#1b313b);--c3b:light-dark(#2a7894,#8fd2ec);
+--c4:light-dark(#fcecf3,#3a2430);--c4b:light-dark(#a54373,#f0a3c7);
+--c5:light-dark(#dde9ea,#21302f);--c5b:light-dark(#3e6f70,#9cd0cf);
+--c6:light-dark(#fdf2cf,#38321b);--c6b:light-dark(#8c6b0e,#ecd27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 10px;text-wrap:balance}
+.lede{max-width:68ch;color:var(--muted);margin:0 0 22px;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.bar button{font:700 15px Lato,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer}
+.bar button.on{background:var(--btn);color:var(--btnink)}
+.bar .hint{color:var(--muted);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.bar .hint{margin-left:0;width:100%}}
+.card{perspective:1400px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+.card:focus-visible{outline:3px solid var(--btn);outline-offset:4px;border-radius:6px}
+.inner{display:grid;transition:transform .65s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;min-height:330px}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--c);padding:24px 24px 22px;border-radius:4px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.back{transform:rotateY(180deg)}
+.face h2{font-size:22px;font-weight:900;margin:0 0 14px;line-height:1.15}
+.tag{font-weight:700;font-style:italic;margin:0 0 4px}
+.face p{margin:0}
+.turn{margin-top:auto;padding-top:18px;font-size:14px;font-weight:700;color:var(--b);display:flex;align-items:center;gap:6px}
+.turn svg{width:18px;height:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cols h3{font-size:14px;font-weight:900;margin:0 0 6px;color:var(--b);display:flex;align-items:center;gap:6px}
+.cols h3 svg{width:18px;height:18px;flex:none}
+.cols ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.4}
+.cols li{padding:5px 0;border-top:1px solid color-mix(in srgb,var(--b) 22%,transparent)}
+.cols li:first-child{border-top:0}
+.back h2{font-size:18px;margin-bottom:10px}
+.only-a .dig,.only-d .ana{display:none}
+.only-a .cols,.only-d .cols{grid-template-columns:minmax(0,1fr)}
+@media(max-width:380px){.cols{grid-template-columns:minmax(0,1fr)}}
+.about{border-top:1px solid var(--line)}
+.about h2{font-size:26px;font-weight:900;margin:0 0 12px;line-height:1.15}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.about p{max-width:66ch;margin:0 0 12px}
+.fw{width:100%;height:auto;display:block}
+.fw text{font:700 13px Lato,sans-serif;fill:var(--ink)}
+.fw .s{font-weight:400;font-size:12px;fill:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="band">
+<h1>Seks måter å lære på</h1>
+<p class="lede">Diana Laurillards læringstyper beskriver hva studentene gjør når de lærer. Klikk på et kort for å snu det og se eksempler på analoge og digitale aktiviteter og verktøy.</p>
+<div class="bar" role="toolbar" aria-label="Visning">
+<button type="button" id="flipAll">Snu alle kort</button>
+<button type="button" class="on" data-f="all" aria-pressed="true">Analogt og digitalt</button>
+<button type="button" data-f="a" aria-pressed="false">Bare analogt</button>
+<button type="button" data-f="d" aria-pressed="false">Bare digitalt</button>
+<span class="hint">Tips: bruk Tab og Enter for å snu kort med tastaturet.</span>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="band about">
+<div class="two">
+<div>
+<h2>Conversational Framework</h2>
+<p>Laurillards rammeverk beskriver læring som en samtale mellom underviser og student, og mellom studentene. Samtalen foregår på to nivåer: et <b>begrepsnivå</b>, der teori og ideer uttrykkes, utfordres og justeres, og et <b>praksisnivå</b>, der studentene handler, får tilbakemelding og tilpasser det de gjør.</p>
+<p>De seks læringstypene er måter å sette denne samtalen i gang på. Et godt undervisningsopplegg blander dem, slik at studentene både tar inn, undersøker, diskuterer, øver, skaper og samarbeider.</p>
+<p>Laurillard har utviklet verktøyet <a href="https://learningdesigner.org">Learning Designer</a>, der man kan planlegge undervisning etter de samme seks typene.</p>
+</div>
+<svg class="fw" viewBox="0 0 420 300" role="img" aria-label="Forenklet modell: underviser og studenter i dialog på begrepsnivå og praksisnivå">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g style="color:var(--muted)" stroke="currentColor" stroke-width="1.6" fill="none">
+<line x1="140" y1="70" x2="280" y2="70" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<line x1="140" y1="230" x2="280" y2="230" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<line x1="70" y1="100" x2="70" y2="200" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<line x1="350" y1="100" x2="350" y2="200" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<line x1="150" y1="95" x2="270" y2="205" marker-end="url(#ar)" stroke-dasharray="4 4"/>
+</g>
+<rect x="10" y="40" width="130" height="60" rx="4" style="fill:var(--c3)"/>
+<text x="75" y="66" text-anchor="middle">Underviserens</text><text x="75" y="84" text-anchor="middle">begreper</text>
+<rect x="280" y="40" width="130" height="60" rx="4" style="fill:var(--c2)"/>
+<text x="345" y="66" text-anchor="middle">Studentens</text><text x="345" y="84" text-anchor="middle">begreper</text>
+<rect x="10" y="200" width="130" height="60" rx="4" style="fill:var(--c5)"/>
+<text x="75" y="226" text-anchor="middle">Læringsmiljø</text><text x="75" y="244" text-anchor="middle">og oppgaver</text>
+<rect x="280" y="200" width="130" height="60" rx="4" style="fill:var(--c4)"/>
+<text x="345" y="226" text-anchor="middle">Studentens</text><text x="345" y="244" text-anchor="middle">praksis</text>
+<text class="s" x="210" y="58" text-anchor="middle">forklare · spørre</text>
+<text class="s" x="210" y="252" text-anchor="middle">handle · få tilbakemelding</text>
+<text class="s" x="210" y="22" text-anchor="middle">Begrepsnivå</text>
+<text class="s" x="210" y="292" text-anchor="middle">Praksisnivå</text>
+</svg>
+</div>
+<p class="note">Forenklet fremstilling av Laurillards modell. Verktøyene på kortene er eksempler – bruk det institusjonen din har tilgang til.</p>
+</section>
+</main>
+
+<script>
+{
+const icoTurn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>';
+const icoA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4L8 20H4v-4z"/></svg>';
+const icoD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>';
+const types=[
+{n:'Tilegnelse',t:'Å lære ved å se, høre og lese',c:1,
+d:'Studentene lytter til en forelesning eller podcast, leser bøker eller nettsider, ser demonstrasjoner og videoer. Slik tilegner de seg nye konsepter, modeller, ordforråd og metoder.',
+a:['Forelesning','Lese lærebok og fagartikler','Demonstrasjon i klasserommet','Gjesteforelesning','Museums- eller bedriftsbesøk'],
+g:['Opptak av forelesning (Panopto, Teams)','Podcast','Instruksjonsvideo (YouTube, Mediasite)','E-bøker og nettressurser','Interaktiv video med H5P']},
+{n:'Undersøkelse',t:'Å lære ved å finne ut av noe',c:2,
+d:'Studentene utforsker, sammenligner og kritiserer tekster, dokumenter og ressurser som gjenspeiler begrepene og ideene som blir undervist. De stiller spørsmål, undersøker, analyserer, tolker og syntetiserer.',
+a:['Litteratursøk i biblioteket','Feltarbeid og observasjon','Intervju','Laboratorieforsøk','Kildekritisk analyse av dokumenter'],
+g:['Oria og Google Scholar','Fagdatabaser','Referanseverktøy (Zotero, EndNote)','Spørreundersøkelser (Nettskjema, Forms)','Simuleringer (PhET) og dataanalyse i Excel']},
+{n:'Diskusjon',t:'Å lære gjennom dialog og debatt',c:3,
+d:'Læring gjennom diskusjon krever at studentene formulerer egne ideer og spørsmål, og det utfordrer dem til å svare på spørsmål fra medstudenter og underviser.',
+a:['Seminar og gruppediskusjon','Tenk – par – del','Debatt med roller','Fishbowl','Sokratisk samtale'],
+g:['Diskusjonsforum i Canvas','Grupperom i Zoom eller Teams','Sosial annotering (Perusall, Hypothesis)','Mentimeter eller Vevox','Padlet med kommentarer']},
+{n:'Øvelse',t:'«Learning by doing»',c:4,
+d:'Studentene tilpasser forståelsen sin til oppgaven, setter teorien ut i praksis og bruker tilbakemelding for å forbedre seg. Tilbakemeldingen kan komme fra selvrefleksjon, medstudenter, studentassistenter, underviser eller aktiviteten selv.',
+a:['Oppgaveløsning med fasit','Rollespill og simulering','Ferdighetstrening og praksis','Lab-øvelser','Medstudentvurdering på papir'],
+g:['Quiz i Canvas eller Inspera','Kahoot og Socrative','H5P-oppgaver','Flashcards (Quizlet, Anki)','Programmering med automatisk retting']},
+{n:'Produksjon',t:'Å lære ved å skape noe',c:5,
+d:'Studentene konsoliderer det de har lært ved å skape en produksjon. De samler det de har lært, legger fram sin nåværende forståelse av faget eller temaet, og viser hvordan de bruker lærdommen i praksis.',
+a:['Essay eller fagtekst','Poster og plakat','Modell eller prototype','Muntlig presentasjon','Refleksjonslogg'],
+g:['Video eller podcast','Blogg eller nettside (Google Sites)','Infografikk (Canva)','Digital fortelling og Book Creator','E-portefølje']},
+{n:'Samarbeid',t:'1 + 1 = 3',c:6,
+d:'Basert på undersøkelse og tilegnelse danner studentene et felles begrepsapparat og deltar i selve skapelsen av kunnskap. De samarbeider gjennom diskusjon, praksis og/eller produksjon. Forskjellen fra de andre læringsformene er samarbeidet mot et felles produkt.',
+a:['Gruppeprosjekt','Puslespillmetoden (jigsaw)','Case-arbeid i team','Workshop med post-it-lapper','Felles utstilling'],
+g:['Samskriving (Word 365, Google Docs)','Digitale tavler (Miro, Padlet)','Wiki eller felles Canvas-side','Teams-kanal for gruppa','Oppgavestyring (Trello, Planner)']}
+];
+const li=x=>x.map(i=>`<li>${i}</li>`).join('');
+const grid=document.getElementById('grid');
+grid.innerHTML=types.map((x,i)=>`
+<button type="button" class="card" aria-pressed="false" aria-label="${x.n}: snu kortet" style="--c:var(--c${x.c});--b:var(--c${x.c}b)">
+<div class="inner">
+<div class="face front">
+<h2>${x.n}</h2><p class="tag">${x.t}</p><p>${x.d}</p>
+<span class="turn">${icoTurn} Se eksempler</span>
+</div>
+<div class="face back" aria-hidden="true">
+<h2>${x.n} – eksempler</h2>
+<div class="cols">
+<div class="ana"><h3>${icoA} Analogt</h3><ul>${li(x.a)}</ul></div>
+<div class="dig"><h3>${icoD} Digitalt</h3><ul>${li(x.g)}</ul></div>
+</div>
+<span class="turn">${icoTurn} Tilbake</span>
+</div>
+</div>
+</button>`).join('');
+const cards=[...grid.querySelectorAll('.card')];
+const set=(c,on)=>{c.classList.toggle('flipped',on);c.setAttribute('aria-pressed',on);c.querySelector('.front').setAttribute('aria-hidden',on);c.querySelector('.back').setAttribute('aria-hidden',!on)};
+cards.forEach(c=>c.addEventListener('click',()=>set(c,!c.classList.contains('flipped'))));
+const fa=document.getElementById('flipAll');
+fa.addEventListener('click',()=>{const any=cards.some(c=>!c.classList.contains('flipped'));cards.forEach(c=>set(c,any));fa.textContent=any?'Snu alle tilbake':'Snu alle kort'});
+const fb=[...document.querySelectorAll('[data-f]')];
+fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-pressed',o===b)});grid.classList.toggle('only-a',b.dataset.f==='a');grid.classList.toggle('only-d',b.dataset.f==='d')}));
+}
+</script>
+</body>
+</html>

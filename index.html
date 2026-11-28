@@ -54,6 +54,9 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 
 .cols li{padding:5px 0;border-top:1px solid color-mix(in srgb,var(--b) 22%,transparent)}
 .cols li:first-child{border-top:0}
 .back h2{font-size:18px;margin-bottom:10px}
+.cols li.own{font-weight:700;padding-left:16px;position:relative}
+.cols li.own::before,.key i{content:'';position:absolute;left:0;top:.95em;width:8px;height:8px;border-radius:50%;background:var(--b)}
+.key{display:inline-flex;align-items:center;gap:8px}.key i{position:static;--b:var(--ink);flex:none}
 .only-a .dig,.only-d .ana{display:none}
 .only-a .cols,.only-d .cols{grid-template-columns:minmax(0,1fr)}
 @media(max-width:380px){.cols{grid-template-columns:minmax(0,1fr)}}
@@ -79,7 +82,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 
 <button type="button" class="on" data-f="all" aria-pressed="true">Analogt og digitalt</button>
 <button type="button" data-f="a" aria-pressed="false">Bare analogt</button>
 <button type="button" data-f="d" aria-pressed="false">Bare digitalt</button>
-<span class="hint">Tips: bruk Tab og Enter for å snu kort med tastaturet.</span>
+<span class="hint"><span class="key"><i></i><b>Uthevet</b> = verktøy vi har tilgang til</span></span>
 </div>
 <div class="grid" id="grid"></div>
 </section>
@@ -87,10 +90,10 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 
 <section class="band about">
 <div class="two">
 <div>
-<h2>Conversational Framework</h2>
+<h2>Undervisning som en samtale</h2>
 <p>Laurillards rammeverk beskriver læring som en samtale mellom underviser og student, og mellom studentene. Samtalen foregår på to nivåer: et <b>begrepsnivå</b>, der teori og ideer uttrykkes, utfordres og justeres, og et <b>praksisnivå</b>, der studentene handler, får tilbakemelding og tilpasser det de gjør.</p>
 <p>De seks læringstypene er måter å sette denne samtalen i gang på. Et godt undervisningsopplegg blander dem, slik at studentene både tar inn, undersøker, diskuterer, øver, skaper og samarbeider.</p>
-<p>Læringstypene brukes også i <a href="https://blogs.ucl.ac.uk/abc-ld/">ABC Learning Design fra UCL</a>, en workshopmetode der fagmiljøer planlegger emner og studieprogram med kort for hver læringstype.</p>
+<p>Læringstypene brukes også i <a href="https://blogs.ucl.ac.uk/abc-ld/">ABC Learning Design fra UCL</a>, en workshopmetode der fagmiljøer planlegger emner og studieprogram med kort for hver læringstype. En digital versjon av verktøyet ligger på <a href="https://vorkurs.eu/">vorkurs.eu</a>.</p>
 </div>
 <svg class="fw" viewBox="0 0 420 300" role="img" aria-label="Forenklet modell: underviser og studenter i dialog på begrepsnivå og praksisnivå">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -128,29 +131,29 @@ const types=[
 {n:'Tilegnelse',t:'Å lære ved å se, høre og lese',c:1,
 d:'Studentene lytter til en forelesning eller podcast, leser bøker eller nettsider, ser demonstrasjoner og videoer. Slik tilegner de seg nye konsepter, modeller, ordforråd og metoder.',
 a:['Forelesning','Lese lærebok og fagartikler','Demonstrasjon i klasserommet','Gjesteforelesning','Museums- eller bedriftsbesøk'],
-g:['Opptak av forelesning (Panopto, Teams)','Podcast','Instruksjonsvideo (YouTube, Mediasite)','E-bøker og nettressurser','Interaktiv video med H5P']},
+g:['*Opptak av forelesning i Zoom','*Video i Microsoft Stream','*Interaktiv video med spørsmål (FeedbackFruit)','Podcast','E-bøker og nettressurser']},
 {n:'Undersøkelse',t:'Å lære ved å finne ut av noe',c:2,
 d:'Studentene utforsker, sammenligner og kritiserer tekster, dokumenter og ressurser som gjenspeiler begrepene og ideene som blir undervist. De stiller spørsmål, undersøker, analyserer, tolker og syntetiserer.',
 a:['Litteratursøk i biblioteket','Feltarbeid og observasjon','Intervju','Laboratorieforsøk','Kildekritisk analyse av dokumenter'],
-g:['Oria og Google Scholar','Fagdatabaser','Referanseverktøy (Zotero, EndNote)','Spørreundersøkelser (Nettskjema, Forms)','Simuleringer (PhET) og dataanalyse i Excel']},
+g:['*Spørreundersøkelser i Microsoft Forms','*Dataanalyse i Excel','*Felles kildesamling i OneNote','Oria og Google Scholar','Fagdatabaser','Referanseverktøy (Zotero, EndNote)']},
 {n:'Diskusjon',t:'Å lære gjennom dialog og debatt',c:3,
 d:'Læring gjennom diskusjon krever at studentene formulerer egne ideer og spørsmål, og det utfordrer dem til å svare på spørsmål fra medstudenter og underviser.',
 a:['Seminar og gruppediskusjon','Tenk – par – del','Debatt med roller','Fishbowl','Sokratisk samtale'],
-g:['Diskusjonsforum i Canvas','Grupperom i Zoom eller Teams','Sosial annotering (Perusall, Hypothesis)','Mentimeter eller Vevox','Padlet med kommentarer']},
+g:['*Grupperom (breakout rooms) i Zoom','*Spørsmål, ordskyer og avstemning i Wooclap','*Sosial annotering av tekst (FeedbackFruit)','*Diskusjonskanal i Teams','Diskusjonsforum i læringsplattformen']},
 {n:'Øvelse',t:'«Learning by doing»',c:4,
 d:'Studentene tilpasser forståelsen sin til oppgaven, setter teorien ut i praksis og bruker tilbakemelding for å forbedre seg. Tilbakemeldingen kan komme fra selvrefleksjon, medstudenter, studentassistenter, underviser eller aktiviteten selv.',
 a:['Oppgaveløsning med fasit','Rollespill og simulering','Ferdighetstrening og praksis','Lab-øvelser','Medstudentvurdering på papir'],
-g:['Quiz i Canvas eller Inspera','Kahoot og Socrative','H5P-oppgaver','Flashcards (Quizlet, Anki)','Programmering med automatisk retting']},
+g:['*Quiz og oppgaver i Wooclap','*Medstudentvurdering (FeedbackFruit)','*Selvtest i Microsoft Forms','H5P-oppgaver','Flashcards (Quizlet, Anki)']},
 {n:'Produksjon',t:'Å lære ved å skape noe',c:5,
 d:'Studentene konsoliderer det de har lært ved å skape en produksjon. De samler det de har lært, legger fram sin nåværende forståelse av faget eller temaet, og viser hvordan de bruker lærdommen i praksis.',
 a:['Essay eller fagtekst','Poster og plakat','Modell eller prototype','Muntlig presentasjon','Refleksjonslogg'],
-g:['Video eller podcast','Blogg eller nettside (Google Sites)','Infografikk (Canva)','Digital fortelling og Book Creator','E-portefølje']},
+g:['*Presentasjon i PowerPoint eller Sway','*Video i Clipchamp eller Stream','*Tilbakemelding på innlevering (FeedbackFruit)','*E-portefølje i OneNote','Infografikk (Canva)']},
 {n:'Samarbeid',t:'1 + 1 = 3',c:6,
 d:'Basert på undersøkelse og tilegnelse danner studentene et felles begrepsapparat og deltar i selve skapelsen av kunnskap. De samarbeider gjennom diskusjon, praksis og/eller produksjon. Forskjellen fra de andre læringsformene er samarbeidet mot et felles produkt.',
 a:['Gruppeprosjekt','Puslespillmetoden (jigsaw)','Case-arbeid i team','Workshop med post-it-lapper','Felles utstilling'],
-g:['Samskriving (Word 365, Google Docs)','Digitale tavler (Miro, Padlet)','Wiki eller felles Canvas-side','Teams-kanal for gruppa','Oppgavestyring (Trello, Planner)']}
+g:['*Samskriving i Word og PowerPoint 365','*Felles tavle i Zoom Whiteboard','*Gruppekanal og filer i Teams','*Oppgavestyring i Planner','*Gruppevurdering (FeedbackFruit)']}
 ];
-const li=x=>x.map(i=>`<li>${i}</li>`).join('');
+const li=x=>x.map(i=>i[0]==='*'?`<li class="own">${i.slice(1)}</li>`:`<li>${i}</li>`).join('');
 const grid=document.getElementById('grid');
 grid.innerHTML=types.map((x,i)=>`
 <button type="button" class="card" aria-pressed="false" aria-label="${x.n}: snu kortet" style="--c:var(--c${x.c});--b:var(--c${x.c}b)">

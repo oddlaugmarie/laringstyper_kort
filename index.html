@@ -68,7 +68,8 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 
 .fw{width:100%;height:auto;display:block}
 .fw text{font:700 13px Lato,sans-serif;fill:var(--ink)}
 .fw .s{font-weight:400;font-size:12px;fill:var(--muted)}
-.note{font-size:13px;color:var(--muted);margin-top:18px}
+.note{font-size:15px;color:var(--muted);margin:0}
+.about{padding-top:20px}
 @media(prefers-reduced-motion:reduce){.inner{transition:none}}
 </style>
 </head>
@@ -88,37 +89,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 
 </section>
 
 <section class="band about">
-<div class="two">
-<div>
-<h2>Undervisning som en samtale</h2>
-<p>Laurillards rammeverk beskriver læring som en samtale mellom underviser og student, og mellom studentene. Samtalen foregår på to nivåer: et <b>begrepsnivå</b>, der teori og ideer uttrykkes, utfordres og justeres, og et <b>praksisnivå</b>, der studentene handler, får tilbakemelding og tilpasser det de gjør.</p>
-<p>De seks læringstypene er måter å sette denne samtalen i gang på. Et godt undervisningsopplegg blander dem, slik at studentene både tar inn, undersøker, diskuterer, øver, skaper og samarbeider.</p>
-<p>Læringstypene brukes også i <a href="https://blogs.ucl.ac.uk/abc-ld/">ABC Learning Design fra UCL</a>, en workshopmetode der fagmiljøer planlegger emner og studieprogram med kort for hver læringstype. En digital versjon av verktøyet ligger på <a href="https://vorkurs.eu/">vorkurs.eu</a>.</p>
-</div>
-<svg class="fw" viewBox="0 0 420 300" role="img" aria-label="Forenklet modell: underviser og studenter i dialog på begrepsnivå og praksisnivå">
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<g style="color:var(--muted)" stroke="currentColor" stroke-width="1.6" fill="none">
-<line x1="140" y1="70" x2="280" y2="70" marker-end="url(#ar)" marker-start="url(#ar)"/>
-<line x1="140" y1="230" x2="280" y2="230" marker-end="url(#ar)" marker-start="url(#ar)"/>
-<line x1="70" y1="100" x2="70" y2="200" marker-end="url(#ar)" marker-start="url(#ar)"/>
-<line x1="350" y1="100" x2="350" y2="200" marker-end="url(#ar)" marker-start="url(#ar)"/>
-<line x1="150" y1="95" x2="270" y2="205" marker-end="url(#ar)" stroke-dasharray="4 4"/>
-</g>
-<rect x="10" y="40" width="130" height="60" rx="4" style="fill:var(--c3)"/>
-<text x="75" y="66" text-anchor="middle">Underviserens</text><text x="75" y="84" text-anchor="middle">begreper</text>
-<rect x="280" y="40" width="130" height="60" rx="4" style="fill:var(--c2)"/>
-<text x="345" y="66" text-anchor="middle">Studentens</text><text x="345" y="84" text-anchor="middle">begreper</text>
-<rect x="10" y="200" width="130" height="60" rx="4" style="fill:var(--c5)"/>
-<text x="75" y="226" text-anchor="middle">Læringsmiljø</text><text x="75" y="244" text-anchor="middle">og oppgaver</text>
-<rect x="280" y="200" width="130" height="60" rx="4" style="fill:var(--c4)"/>
-<text x="345" y="226" text-anchor="middle">Studentens</text><text x="345" y="244" text-anchor="middle">praksis</text>
-<text class="s" x="210" y="58" text-anchor="middle">forklare · spørre</text>
-<text class="s" x="210" y="252" text-anchor="middle">handle · få tilbakemelding</text>
-<text class="s" x="210" y="22" text-anchor="middle">Begrepsnivå</text>
-<text class="s" x="210" y="292" text-anchor="middle">Praksisnivå</text>
-</svg>
-</div>
-<p class="note">Forenklet fremstilling av Laurillards modell. Verktøyene på kortene er eksempler – bruk det institusjonen din har tilgang til.</p>
+<p class="note">Verktøyene på kortene er eksempler – bruk det du har tilgang til via Nord.</p>
 </section>
 </main>
 
@@ -131,7 +102,7 @@ const types=[
 {n:'Tilegnelse',t:'Å lære ved å se, høre og lese',c:1,
 d:'Studentene lytter til en forelesning eller podcast, leser bøker eller nettsider, ser demonstrasjoner og videoer. Slik tilegner de seg nye konsepter, modeller, ordforråd og metoder.',
 a:['Forelesning','Lese lærebok og fagartikler','Demonstrasjon i klasserommet','Gjesteforelesning','Museums- eller bedriftsbesøk'],
-g:['*Opptak av forelesning i Zoom','*Video i Microsoft Stream','*Interaktiv video med spørsmål (FeedbackFruit)','Podcast','E-bøker og nettressurser']},
+g:['*Forelesningsopptak og video i Panopto','*Opptak av forelesning i Zoom','*Interaktiv video med spørsmål (FeedbackFruit)','Podcast','E-bøker og nettressurser']},
 {n:'Undersøkelse',t:'Å lære ved å finne ut av noe',c:2,
 d:'Studentene utforsker, sammenligner og kritiserer tekster, dokumenter og ressurser som gjenspeiler begrepene og ideene som blir undervist. De stiller spørsmål, undersøker, analyserer, tolker og syntetiserer.',
 a:['Litteratursøk i biblioteket','Feltarbeid og observasjon','Intervju','Laboratorieforsøk','Kildekritisk analyse av dokumenter'],
@@ -139,15 +110,15 @@ g:['*Spørreundersøkelser i Microsoft Forms','*Dataanalyse i Excel','*Felles ki
 {n:'Diskusjon',t:'Å lære gjennom dialog og debatt',c:3,
 d:'Læring gjennom diskusjon krever at studentene formulerer egne ideer og spørsmål, og det utfordrer dem til å svare på spørsmål fra medstudenter og underviser.',
 a:['Seminar og gruppediskusjon','Tenk – par – del','Debatt med roller','Fishbowl','Sokratisk samtale'],
-g:['*Grupperom (breakout rooms) i Zoom','*Spørsmål, ordskyer og avstemning i Wooclap','*Sosial annotering av tekst (FeedbackFruit)','*Diskusjonskanal i Teams','Diskusjonsforum i læringsplattformen']},
+g:['*Grupperom (breakout rooms) i Zoom','*Spørsmål, ordskyer og avstemning i Wooclap','*Sosial annotering av tekst (FeedbackFruit)','*Diskusjonskanal i Teams','*Tidsstemplede kommentarer på video (Panopto)','Diskusjonsforum i læringsplattformen']},
 {n:'Øvelse',t:'«Learning by doing»',c:4,
 d:'Studentene tilpasser forståelsen sin til oppgaven, setter teorien ut i praksis og bruker tilbakemelding for å forbedre seg. Tilbakemeldingen kan komme fra selvrefleksjon, medstudenter, studentassistenter, underviser eller aktiviteten selv.',
 a:['Oppgaveløsning med fasit','Rollespill og simulering','Ferdighetstrening og praksis','Lab-øvelser','Medstudentvurdering på papir'],
-g:['*Quiz og oppgaver i Wooclap','*Medstudentvurdering (FeedbackFruit)','*Selvtest i Microsoft Forms','H5P-oppgaver','Flashcards (Quizlet, Anki)']},
+g:['*Quiz og oppgaver i Wooclap','*Medstudentvurdering (FeedbackFruit)','*Selvtest i Microsoft Forms','*Quizspørsmål inne i video (Panopto)','H5P-oppgaver','Flashcards (Quizlet, Anki)']},
 {n:'Produksjon',t:'Å lære ved å skape noe',c:5,
 d:'Studentene konsoliderer det de har lært ved å skape en produksjon. De samler det de har lært, legger fram sin nåværende forståelse av faget eller temaet, og viser hvordan de bruker lærdommen i praksis.',
 a:['Essay eller fagtekst','Poster og plakat','Modell eller prototype','Muntlig presentasjon','Refleksjonslogg'],
-g:['*Presentasjon i PowerPoint eller Sway','*Video i Clipchamp eller Stream','*Tilbakemelding på innlevering (FeedbackFruit)','*E-portefølje i OneNote','Infografikk (Canva)']},
+g:['*Presentasjon i PowerPoint eller Sway','*Studentvideo i Panopto eller Clipchamp','*Tilbakemelding på innlevering (FeedbackFruit)','*E-portefølje i OneNote','Infografikk (Canva)']},
 {n:'Samarbeid',t:'1 + 1 = 3',c:6,
 d:'Basert på undersøkelse og tilegnelse danner studentene et felles begrepsapparat og deltar i selve skapelsen av kunnskap. De samarbeider gjennom diskusjon, praksis og/eller produksjon. Forskjellen fra de andre læringsformene er samarbeidet mot et felles produkt.',
 a:['Gruppeprosjekt','Puslespillmetoden (jigsaw)','Case-arbeid i team','Workshop med post-it-lapper','Felles utstilling'],
